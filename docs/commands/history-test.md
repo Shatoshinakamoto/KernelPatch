@@ -4,6 +4,11 @@ Archives test runs in `HistoryTest/` (rules: [HistoryTest/README.md](../../Histo
 Python 3 standard library only. It needs no privileges. Run it as an ordinary
 user unless the command being recorded needs root.
 
+Every file it writes uses LF line endings on every OS, and `.gitattributes`
+marks `HistoryTest/runs/**` as `-text`, so the SHA-256 sealed at record time
+matches the bytes in any checkout (Windows included). Do not convert line
+endings in run folders: `verify` reports that as tampering.
+
 ```
 history_test.py run        --area AREA [--commit SHA] [--title T] [--what TEXT|FILE] [--where W] [--timeout S] -- COMMAND [ARG...]
 history_test.py add        --area AREA --commit SHA --title T --verdict V --where W --command-text TEXT|FILE

@@ -8,6 +8,16 @@ stays the detailed record. Each entry here points to it.
 CVSS and EPSS scores are given only where a CVE exists. These are project
 findings without CVE IDs, so none are given; no scores are invented.
 
+## 2026-12-07 — HistoryTest evidence sealed on Windows verifies everywhere
+- **Type:** hardening (process, evidence integrity)
+- **CVE / CWE / advisory:** none; CWE-345 (insufficient verification of data authenticity) considered
+- **Severity:** no CVSS (no CVE). Development record only; never shipped.
+- **Affected:** `scripts/history_test.py`, `.gitattributes`, `HistoryTest/runs/2026-11-27_*_modprobe_a5f2f77/`.
+- **What changed:** the recorder opened files in text mode without `newline=`, so on Windows it wrote and sealed CRLF bytes. The repository's `* text=auto eol=lf` rule then stored them as LF, and `verify` could no longer tell normalised evidence from tampered evidence (25 problems on main e98416c). Every write now uses `newline="\n"`; `HistoryTest/runs/** -text` stops git from changing archived bytes; the five affected runs were restored to their sealed bytes only after each file's CRLF form matched its manifest SHA-256 and each manifest matched the next run's chain link (nothing else was changed, and the newest run's manifest stays as later runs link it).
+- **Why it is secure now:** the hash sealed at record time is the hash of the bytes in every checkout on every OS, so `verify` again detects any real change to archived evidence (NIST AU-9, AU-10).
+- **Also fixed:** SC2046 unquoted `$(uname -r)` in `install/ubuntu-modprobe.sh` (word splitting into `make` arguments, CWE-88; low, the value comes from the running kernel).
+- **Verification:** `history_test.py verify` 0 problems, also in a fresh clone; `tests/userspace/test-history-test.sh` 52/0, with a mutation (one write without `newline=`) failing check 49. Cloud build gate overall pass, lint pass, tests 1375 checks (`HistoryTest/runs/2026-12-07_085835Z_gate-cloud_85915ef/`). Found by the cloud validation run `HistoryTest/runs/2026-12-07_083854Z_gate-cloud_e98416c/` (PR #71).
+
 ## 2026-11-24 — HistoryTest chain accepts merged branches without rewriting sealed runs
 - **Type:** hardening (process, evidence integrity)
 - **CVE / CWE / advisory:** none; CWE-345 (insufficient verification of data authenticity) considered

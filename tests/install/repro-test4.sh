@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Johnathan Edward Brown
+#
 # Repro of the failing test 4 (numbered steps run in order).
 set -u
 cd "$(dirname "$0")/.." || exit 1

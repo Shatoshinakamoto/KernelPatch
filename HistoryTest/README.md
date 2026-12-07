@@ -39,6 +39,8 @@ release archives, packages and the installer never contain it.
 7. **Generated index.** `INDEX.csv` and the table below are written by
    `history_test.py index` (also after every `run`, `add` and
    `invalidate`). Never edit them by hand.
+   Git stores run folders byte-exact (`.gitattributes`: `HistoryTest/runs/** -text`)
+   and the recorder writes LF on every OS, so never convert their line endings.
 8. **Size.** No model weights, images, VM disks, keys, `node_modules`,
    virtualenvs or caches. Text files up to 5 MB only. Binary files are
    refused; record their name and digest in `RUN.md` instead.
@@ -89,6 +91,7 @@ stay on that machine, `RUN.md` says where they are kept.
 <!-- history-test:index:begin -->
 | Run | Date (UTC) | Area | Commit | Verdict | Where | ok / not ok / skipped |
 |---|---|---|---|---|---|---|
+| [`2026-12-07_085835Z_gate-cloud_85915ef`](runs/2026-12-07_085835Z_gate-cloud_85915ef/RUN.md) | 2026-12-07T08:58:35+00:00 | gate-cloud | `85915ef` | **pass** | Claude cloud container, Ubuntu 24.04, 4 vCPU, no KVM, as root, env -i | 1 / 0 / 0 |
 | [`2026-12-07_084456Z_gate-lsm-tree_e98416c`](runs/2026-12-07_084456Z_gate-lsm-tree_e98416c/RUN.md) | 2026-12-07T08:44:56+00:00 | gate-lsm-tree | `e98416c` | **pass** | Claude cloud container, Ubuntu 24.04, 4 vCPU | 0 / 0 / 0 |
 | [`2026-12-07_084358Z_secrets-gitleaks_e98416c`](runs/2026-12-07_084358Z_secrets-gitleaks_e98416c/RUN.md) | 2026-12-07T08:43:58+00:00 | secrets-gitleaks | `e98416c` | **fail** | Claude cloud container, gitleaks 8.30.0 (release tarball SHA-256 checked against the published checksums) | 0 / 0 / 0 |
 | [`2026-12-07_084346Z_static-yaml-ansible_e98416c`](runs/2026-12-07_084346Z_static-yaml-ansible_e98416c/RUN.md) | 2026-12-07T08:43:46+00:00 | static-yaml-ansible | `e98416c` | **fail** | Claude cloud container, Ubuntu 24.04 | 0 / 0 / 0 |

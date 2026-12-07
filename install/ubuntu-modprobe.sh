@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Johnathan Edward Brown
+#
 # ubuntu-modprobe.sh - Ubuntu modprobe-compatible install of secure_sudo
 #
 # WHAT IT IS
@@ -237,7 +240,8 @@ EOF
 int init_module(void) { pr_info("modprobe-check: signed module loaded\n"); return 0; }
 void cleanup_module(void) {}
 EOF
-	make -C /lib/modules/$(uname -r)/build M="$TMPMOD" modules 2>/dev/null || true
+	# SECURITY: quoted so a kernel release string can never word-split into extra make arguments (SC2046, CWE-88).
+	make -C "/lib/modules/$(uname -r)/build" M="$TMPMOD" modules 2>/dev/null || true
 	SIGNED_KO="$TMPMOD/signed.ko"
 	if [ -f "$SIGNED_KO" ]; then
 		KBUILD="/lib/modules/$(uname -r)/build"
