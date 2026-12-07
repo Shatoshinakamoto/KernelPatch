@@ -91,6 +91,7 @@ stay on that machine, `RUN.md` says where they are kept.
 <!-- history-test:index:begin -->
 | Run | Date (UTC) | Area | Commit | Verdict | Where | ok / not ok / skipped |
 |---|---|---|---|---|---|---|
+| [`2026-12-07_091446Z_gate-lint_3dd3997`](runs/2026-12-07_091446Z_gate-lint_3dd3997/RUN.md) | 2026-12-07T09:14:46+00:00 | gate-lint | `3dd3997` | **pass** | Claude cloud container, Ubuntu 24.04, env -i | 1 / 0 / 0 |
 | [`2026-12-07_085835Z_gate-cloud_85915ef`](runs/2026-12-07_085835Z_gate-cloud_85915ef/RUN.md) | 2026-12-07T08:58:35+00:00 | gate-cloud | `85915ef` | **pass** | Claude cloud container, Ubuntu 24.04, 4 vCPU, no KVM, as root, env -i | 1 / 0 / 0 |
 | [`2026-12-07_084456Z_gate-lsm-tree_e98416c`](runs/2026-12-07_084456Z_gate-lsm-tree_e98416c/RUN.md) | 2026-12-07T08:44:56+00:00 | gate-lsm-tree | `e98416c` | **pass** | Claude cloud container, Ubuntu 24.04, 4 vCPU | 0 / 0 / 0 |
 | [`2026-12-07_084358Z_secrets-gitleaks_e98416c`](runs/2026-12-07_084358Z_secrets-gitleaks_e98416c/RUN.md) | 2026-12-07T08:43:58+00:00 | secrets-gitleaks | `e98416c` | **fail** | Claude cloud container, gitleaks 8.30.0 (release tarball SHA-256 checked against the published checksums) | 0 / 0 / 0 |
