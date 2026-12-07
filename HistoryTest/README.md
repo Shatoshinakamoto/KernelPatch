@@ -39,6 +39,8 @@ release archives, packages and the installer never contain it.
 7. **Generated index.** `INDEX.csv` and the table below are written by
    `history_test.py index` (also after every `run`, `add` and
    `invalidate`). Never edit them by hand.
+   Git stores run folders byte-exact (`.gitattributes`: `HistoryTest/runs/** -text`)
+   and the recorder writes LF on every OS, so never convert their line endings.
 8. **Size.** No model weights, images, VM disks, keys, `node_modules`,
    virtualenvs or caches. Text files up to 5 MB only. Binary files are
    refused; record their name and digest in `RUN.md` instead.

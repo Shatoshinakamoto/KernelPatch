@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Johnathan Edward Brown
+#
 # Combined repro of the four remaining failing tests in test-ubuntu-modprobe.sh.
 set -u
 cd "$(dirname "$0")/.." || exit 1

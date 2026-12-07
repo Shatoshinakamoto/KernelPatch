@@ -11,3 +11,7 @@
 *.png binary
 *.der binary
 *.gpg binary
+# SECURITY: HistoryTest run folders are sealed by SHA-256 (NIST AU-9/AU-10).
+# Git must store and check out their bytes exactly as recorded, never
+# convert line endings, or verify reports sealed evidence as tampered.
+HistoryTest/runs/** -text
