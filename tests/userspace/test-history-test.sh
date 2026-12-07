@@ -12,7 +12,9 @@
 #     sealed manifest) but catches a changed file, an extra file, a broken chain, unredacted
 #     data and a stale index (NIST AU-10); note/invalidate stay append-only;
 #   * hostile run ids and areas cannot leave the archive (CWE-22);
-#   * HistoryTest/ is never part of a release (scripts/gen-sbom.sh --list).
+#   * HistoryTest/ is never part of a release (scripts/gen-sbom.sh --list);
+#   * sealed bytes are platform-independent: the recorder writes LF only and git
+#     never converts line endings under HistoryTest/runs/ (NIST AU-10).
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
@@ -115,5 +117,10 @@ check "verify: clean after restoring the manifest" H verify
 
 refute_with "run: a hostile area is refused" "bad area" H run --area '../x' --commit abcdef1 -- true
 refute_with "note: a hostile run id is refused" "bad run id" H note '../../etc' --text x
+# SECURITY: a run sealed on Windows with CRLF bytes, then LF-normalised by git,
+# fails verify as "changed after the run was sealed" (2026-11-27 modprobe runs).
+check "recorder: every file it writes is opened with newline=LF" bash -c "! grep -nE 'open\\(.*\"(w|a)\"' '$ROOT/scripts/history_test.py' | grep -v 'newline=\"\\\\n\"'"
+check "recorder: no CR byte in any file of a fresh run" bash -c "! grep -rlU \$'\\r' '$D1'"
+check "git: HistoryTest/runs/ is stored byte-exact (-text)" grep -qxF 'HistoryTest/runs/** -text' "$ROOT/.gitattributes"
 check "release: HistoryTest/ is not in the release file list" bash -c "! bash '$ROOT/scripts/gen-sbom.sh' --list | grep -q '^HistoryTest/'"
 tap_done

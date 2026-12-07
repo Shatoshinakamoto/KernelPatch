@@ -137,8 +137,12 @@ def sha256_file(path):
 
 def write_text(path, text):
     """Write redacted UTF-8 text, mode 0644, creating parent dirs."""
+    # SECURITY: every file the recorder writes uses newline="\n" so its bytes,
+    # and therefore its sealed SHA-256, are the same on Windows and Linux. Before
+    # this, runs recorded on Windows were sealed with CRLF bytes and then broke
+    # verify once git normalised them to LF (NIST AU-10, CWE-345).
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(redact(text))
     os.chmod(path, 0o644)
 
@@ -245,7 +249,7 @@ def seal(rid, meta):
         "previous_run": prev_id,
         "previous_manifest_sha256": sha256_file(os.path.join(RUNS, prev_id, "manifest.json")) if prev_id else None,
     })
-    with open(os.path.join(d, "manifest.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(d, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(meta, f, indent=2, sort_keys=True)
         f.write("\n")
 
@@ -376,7 +380,7 @@ def _append_note(d, kind, text):
     when = now().isoformat()
     entry = "\n## %s - %s\n\n%s\n" % (when, kind, redact(text.strip()))
     notes = os.path.join(d, "NOTES.md")
-    with open(notes, "a", encoding="utf-8") as f:
+    with open(notes, "a", encoding="utf-8", newline="\n") as f:
         if f.tell() == 0:
             f.write("# Notes (append-only)\n")
         f.write(entry)
@@ -388,7 +392,7 @@ def _append_note(d, kind, text):
     prev = chain[-1]["sha256"] if chain else None
     h = hashlib.sha256(((prev or "") + entry).encode("utf-8")).hexdigest()
     chain.append({"date": when, "kind": kind, "sha256": h})
-    with open(chain_path, "w", encoding="utf-8") as f:
+    with open(chain_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(chain, f, indent=2)
         f.write("\n")
 
@@ -403,7 +407,7 @@ def cmd_invalidate(a):
     if not a.reason.strip():
         die("invalidate needs a reason")
     _append_note(d, "invalidated", a.reason)
-    with open(os.path.join(d, "INVALID"), "w", encoding="utf-8") as f:
+    with open(os.path.join(d, "INVALID"), "w", encoding="utf-8", newline="\n") as f:
         f.write(redact(a.reason.strip()) + "\n")
     cmd_index(a)
     return 0
@@ -440,7 +444,7 @@ def render_index():
 def cmd_index(_a=None):
     csv_text, table = render_index()
     os.makedirs(HT, exist_ok=True)
-    with open(os.path.join(HT, "INDEX.csv"), "w", encoding="utf-8") as f:
+    with open(os.path.join(HT, "INDEX.csv"), "w", encoding="utf-8", newline="\n") as f:
         f.write(csv_text)
     readme = os.path.join(HT, "README.md")
     if os.path.isfile(readme):
@@ -449,7 +453,7 @@ def cmd_index(_a=None):
         if TABLE_BEGIN in s and TABLE_END in s:
             head, rest = s.split(TABLE_BEGIN, 1)
             _, tail = rest.split(TABLE_END, 1)
-            with open(readme, "w", encoding="utf-8") as f:
+            with open(readme, "w", encoding="utf-8", newline="\n") as f:
                 f.write(head + TABLE_BEGIN + "\n" + table + TABLE_END + tail)
     return 0
 

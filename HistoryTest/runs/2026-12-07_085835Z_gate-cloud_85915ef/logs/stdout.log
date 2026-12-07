@@ -1,0 +1,55 @@
+
+=== lint
+check-lsm-hooks: 35 hooks, each registered once
+add-on maturity: 165 checks, 0 failed
+ok 22 matrix rows checked
+ok security and maintenance process documents are complete
+check-config-docs: ok
+check-command-docs: ok (26 subcommands, 26 scripts, 66 command pages)
+history_test verify: 45 runs, 0 problems
+--- lint: pass (79 shell scripts)
+
+=== userspace
+built userspace/cli
+built userspace/daemon
+built userspace/pam
+built userspace/otp
+built userspace/pheonixbox
+built userspace/attest
+--- userspace: pass (6 components, -Werror)
+
+=== addons
+built temporary/biosguard
+built temporary/bootguard
+built temporary/driverguard
+built temporary/failure
+built temporary/locus
+built temporary/procguard
+built temporary/tamperwatch
+--- addons: pass (7 components, -Werror)
+
+=== lsm-headers
+lsm-headers: not compiled, older than 6.11 (unsupported): 6.8.0
+--- lsm-headers: skip (no supported kernel headers installed; unsupported, not compiled: 6.8.0)
+
+=== tests
+--- tests: pass (1375 checks)
+
+=== package
+--- package: pass (reproducible, sha256 74ca7e0e582fd06b)
+
+secure_sudo build gate record
+date=2026-12-07T09:06:05Z
+version=0.12.0
+source_tree_sha256=6bc9fbff06a14d59afd4377d33a9b61f33c7db7abc5d1eb90012f0203f05ac64
+host=ubuntu 24.04 x86_64
+cc=gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+make=GNU Make 4.3
+shellcheck=0.9.0
+stage_lint=pass (79 shell scripts)
+stage_userspace=pass (6 components, -Werror)
+stage_addons=pass (7 components, -Werror)
+stage_lsm-headers=skip (no supported kernel headers installed; unsupported, not compiled: 6.8.0)
+stage_tests=pass (1375 checks)
+stage_package=pass (reproducible, sha256 74ca7e0e582fd06b)
+overall=pass
