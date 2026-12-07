@@ -1,0 +1,26 @@
+{
+  "area": "gate-lsm-tree",
+  "commit": "e98416c",
+  "date": "2026-12-07T08:44:56+00:00",
+  "exit_code": 0,
+  "files": {
+    "RUN.md": "68158b22b15028d52bfcd4032f773cc3f004d0593f054dc44516b79bd7799857",
+    "command.txt": "4e544da2e1c9c300552bedc9ff4e2b803dc842ed4d1acab69ede9c1f01d342c4",
+    "environment.md": "ebb53304c5fa5a64fd090e6efb2c0eca7f2f880e2c5934781cc211d2de90dace",
+    "logs/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/stdout.log": "9516b44a4973907fedeb06e02bd326de8362413e251874a4e8d34e027a91ace8",
+    "results/tap-summary.txt": "a64d9aef2139fb1ef049eaa05d5fd5f1aaf1212dd98dad6506192dd52bd7e0fc"
+  },
+  "kind": "run",
+  "previous_manifest_sha256": "5747fd32fd3990adad02108b5d6c2232bb3b218d6de824b5c1726c92e7cd08b7",
+  "previous_run": "2026-12-07_084358Z_secrets-gitleaks_e98416c",
+  "run_id": "2026-12-07_084456Z_gate-lsm-tree_e98416c",
+  "schema": 1,
+  "tap": {
+    "not_ok": 0,
+    "ok": 0,
+    "skipped": 0
+  },
+  "verdict": "pass",
+  "where": "Claude cloud container, Ubuntu 24.04, 4 vCPU"
+}

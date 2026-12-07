@@ -1,0 +1,40 @@
+# yamllint yamllint 1.38.0
+yamllint_exit=0
+# ansible-playbook --syntax-check
+
+playbook: install/ansible/secure_sudo.yml
+syntax_check install/ansible/secure_sudo.yml exit=0
+
+playbook: install/encrypted/deploy-encrypted.yml
+syntax_check install/encrypted/deploy-encrypted.yml exit=0
+# ansible-lint 26.11.1 using ansible-core:2.22.1 ansible-compat:26.11.1 ruamel-yaml:0.19.1
+install/ansible/roles/secure_sudo/tasks/addons.yml:8:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_addons)
+install/ansible/roles/secure_sudo/tasks/addons.yml:23:9: no-handler: Tasks that run when changed should likely be handlers.
+install/ansible/roles/secure_sudo/tasks/config.yml:8:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_run)
+install/ansible/roles/secure_sudo/tasks/config.yml:28:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_lint)
+install/ansible/roles/secure_sudo/tasks/config.yml:37:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_load)
+install/ansible/roles/secure_sudo/tasks/install.yml:8:5: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (set_fact: ss_env)
+install/ansible/roles/secure_sudo/tasks/install.yml:8:5: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (set_fact: ss_stage)
+install/ansible/roles/secure_sudo/tasks/install.yml:47:5: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (set_fact: ss_preflights)
+install/ansible/roles/secure_sudo/tasks/install.yml:56:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_preflight)
+install/ansible/roles/secure_sudo/tasks/install.yml:71:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_build)
+install/ansible/roles/secure_sudo/tasks/install.yml:81:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_built)
+install/ansible/roles/secure_sudo/tasks/install.yml:88:5: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (set_fact: ss_kernel_pkgs)
+install/ansible/roles/secure_sudo/tasks/install.yml:101:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_kinst)
+install/ansible/roles/secure_sudo/tasks/install.yml:109:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_uinst)
+install/ansible/roles/secure_sudo/tasks/install.yml:116:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_verify_pre)
+install/ansible/roles/secure_sudo/tasks/source.yml:14:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_tmp)
+install/ansible/roles/secure_sudo/tasks/source.yml:24:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_release)
+install/ansible/roles/secure_sudo/tasks/source.yml:34:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_found)
+install/ansible/roles/secure_sudo/tasks/source.yml:44:5: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (set_fact: ss_archive_local)
+install/ansible/roles/secure_sudo/tasks/source.yml:44:5: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (set_fact: ss_archive_sha256)
+install/ansible/roles/secure_sudo/tasks/source.yml:60:5: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (set_fact: ss_name)
+install/ansible/roles/secure_sudo/tasks/source.yml:80:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_archive_stat)
+install/ansible/roles/secure_sudo/tasks/source.yml:101:5: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (set_fact: ss_install)
+install/ansible/roles/secure_sudo/tasks/source.yml:101:5: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (set_fact: ss_tree)
+install/ansible/roles/secure_sudo/tasks/state.yml:8:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_verify_before)
+install/ansible/roles/secure_sudo/tasks/state.yml:15:5: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (set_fact: ss_committed)
+install/ansible/roles/secure_sudo/tasks/stig.yml:8:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_stig)
+install/ansible/roles/secure_sudo/tasks/trial_boot.yml:15:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_uname)
+install/ansible/roles/secure_sudo/tasks/trial_boot.yml:31:13: var-naming[no-role-prefix]: Variables names from within roles should use secure_sudo_ as a prefix. (register: ss_commit)
+ansible_lint_exit=2

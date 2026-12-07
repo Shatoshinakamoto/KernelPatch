@@ -1,0 +1,27 @@
+
+=== lsm-tree
+variant default: OK (config d96c1a04869b)
+variant modsig: OK (config 96aa3faf9f0c)
+variant no-audit: OK (config b4c4044227f7)
+variant no-bpf: OK (config e0e5ffe563b3)
+variant no-modules: OK (config c08ab6227587)
+variant stack-apparmor: OK (config 4b2f6a97909f)
+--- lsm-tree: pass (6.14.0, 6 variants)
+
+secure_sudo build gate record
+date=2026-12-07T08:46:25Z
+version=0.12.0
+source_tree_sha256=bb560d4796b2e153d1347603d562d1c4f7b1353f242c67e876089e794bf2d73c
+host=ubuntu 24.04 x86_64
+cc=gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+make=GNU Make 4.3
+shellcheck=0.9.0
+kernel_tree=/home/<user>/ksrc/src/linux-6.14 (6.14.0)
+kernel_variant_config_sha256 default d96c1a04869b267c976ea8d969a21aa816cc4c73e94d2f873a29bdec040a0952
+kernel_variant_config_sha256 modsig 96aa3faf9f0c10ef357c71964ac717ad3492023a0987a087fd88fd5517d9f04f
+kernel_variant_config_sha256 no-audit b4c4044227f736efe91d94df096c364b216d87fb3c9db4830cdd5a9a52197fdf
+kernel_variant_config_sha256 no-bpf e0e5ffe563b36f4c21e5472df360c8a0058255b9de2f76e6d23eafc06938a479
+kernel_variant_config_sha256 no-modules c08ab62275874031299d5b079fd7154e13ebc823310f23592461aa3a76a3a45c
+kernel_variant_config_sha256 stack-apparmor 4b2f6a97909f18817334d6e4ca4983c3795389c3e66fe98534f62880058d620d
+stage_lsm-tree=pass (6.14.0, 6 variants)
+overall=pass

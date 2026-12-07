@@ -1,0 +1,1 @@
+bash /tmp/kpchecks/leaks.sh /home/<user>/kp

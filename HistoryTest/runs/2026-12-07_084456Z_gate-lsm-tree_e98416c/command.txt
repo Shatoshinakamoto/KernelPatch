@@ -1,0 +1,1 @@
+bash ci/build-gate.sh --stages lsm-tree --kernel-tree /home/<user>/ksrc/src/linux-6.14 --record /tmp/gate-lsm.txt

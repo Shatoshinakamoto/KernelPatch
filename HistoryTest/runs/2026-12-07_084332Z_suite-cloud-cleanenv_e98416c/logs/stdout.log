@@ -1,0 +1,62 @@
+# ===== userspace/test-helpers.sh
+# part 1: no root needed
+ok 1 - net: unknown mode exits 2
+ok 2 - net: unknown mode loads nothing (current rules stay)
+ok 3 - net: host mode exits 0
+ok 4 - net: host mode only removes the table
+ok 5 - net: lan-only exits 0
+ok 6 - net: replaces the old table in the same transaction
+ok 7 - net: lan-only LAN set has the IPv4 subnet
+ok 8 - net: lan-only LAN set has the IPv6 prefix
+ok 9 - net: lan-only drops non-LAN IPv4 out
+ok 10 - net: lan-only drops non-LAN IPv6 out (was let through before)
+ok 11 - net: lan-only drops non-LAN IPv6 in
+ok 12 - net: lan-only keeps link-local IPv6 (neighbour discovery)
+ok 13 - net: public-only exits 0
+ok 14 - net: public-only drops the IPv4 LAN
+ok 15 - net: public-only drops the IPv6 LAN
+ok 16 - net: public-only keeps DHCP
+ok 17 - net: public-only keeps DHCPv6
+ok 18 - net: public-only keeps DNS to the IPv4 gateway
+ok 19 - net: public-only keeps DNS to the IPv6 gateway
+ok 20 - net: public-only keeps neighbour discovery (ICMPv6 nd-*)
+ok 21 - net: public-only no longer passes every ICMPv6 type (echo reached the LAN)
+ok 22 - net: exemptions come before the LAN drop
+ok 23 - net: no default route: the LAN is still known, rules apply (exit 0)
+ok 24 - net: ... with no gateway, no DNS exemption
+ok 25 - net: no address and no rules yet: fail-closed pending rules (exit 3)
+ok 26 - net: ... pending lan-only allows only loopback in the LAN set
+ok 27 - net: pending public-only (exit 3)
+ok 28 - net: ... pending public-only drops every private range
+ok 29 - net: a bad net.conf value is refused (exit 1)
+ok 30 - net: ... nothing loaded
+ok 31 - net: extra_lan adds IPv4 and IPv6 subnets
+ok 32 - net: a non-Ethernet link (WireGuard/tun type) is never LAN
+ok 33 - net: IPv4-only host still works
+ok 34 - net: IPv4-only host still drops IPv6 in lan-only
+ok 35 - net: nft load failure is reported (non-zero exit)
+ok 36 - net: the real run feeds nft the same ruleset
+ok 37 - quar: missing file exits 0
+ok 38 - quar: exits 0
+ok 39 - quar: original removed
+ok 40 - quar: quarantine dir is 0700
+ok 41 - quar: archive holds the file
+ok 42 - quar: metadata records the original path
+ok 43 - quar: metadata sha256 matches the file
+ok 44 - quar: no leftover metadata or reservation files
+ok 45 - quar: same name twice in a second -> two archives, both kept
+ok 46 - quar: archive name is sanitised
+ok 47 - quar: a newline in the name cannot forge a metadata line
+ok 48 - quar: a relative name starting with '-' is archived, not parsed
+ok 49 - quar: archive failure exits non-zero
+ok 50 - quar: archive failure leaves the original in place (was deleted before)
+ok 51 - quar: archive failure leaves no partial files
+ok 52 - quar: without zip falls back to tar.gz
+ok 53 - quar: tar.gz holds the file and its metadata
+ok 54 - quar: tar fallback removed the original
+ok 55 - quar: tar failure keeps the original too
+# part 2: ROOT-ONLY - real nft in throwaway network namespaces
+ok 56 - # SKIP network namespace tests (need root, ip, nft, nsenter, ping, nc)
+1..56
+# ===== 56 checks in 31 suites
+# all suites passed

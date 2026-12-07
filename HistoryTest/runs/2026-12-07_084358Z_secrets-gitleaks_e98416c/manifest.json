@@ -1,0 +1,26 @@
+{
+  "area": "secrets-gitleaks",
+  "commit": "e98416c",
+  "date": "2026-12-07T08:43:58+00:00",
+  "exit_code": 1,
+  "files": {
+    "RUN.md": "2b30bdff1f06c2541386c5860e85bbd1b49519368768e0c1168186c70a884619",
+    "command.txt": "009d2f98be14683e75e21006a135d15cada1d196f2aa684a1e0d787e7568907f",
+    "environment.md": "ebb53304c5fa5a64fd090e6efb2c0eca7f2f880e2c5934781cc211d2de90dace",
+    "logs/stderr.log": "7b9298427e93b1ecdee3dd91ae53c9ce4d84f7f57628f35d43724faf48b586c7",
+    "logs/stdout.log": "73afcd64d94a373ba01febbda8fb09725fdfd5dbbf6e2bcf1b1f853d28f6ad33",
+    "results/tap-summary.txt": "96cc3a050e02e755cd620ff3027f0f8eb292acc182d8010485f541af4b60428e"
+  },
+  "kind": "run",
+  "previous_manifest_sha256": "699c78bcbd09dff8a91dee4b3cd6a994e27ce32d95660c28e40f6c5e2c7c85f8",
+  "previous_run": "2026-12-07_084346Z_static-yaml-ansible_e98416c",
+  "run_id": "2026-12-07_084358Z_secrets-gitleaks_e98416c",
+  "schema": 1,
+  "tap": {
+    "not_ok": 0,
+    "ok": 0,
+    "skipped": 0
+  },
+  "verdict": "fail",
+  "where": "Claude cloud container, gitleaks 8.30.0 (release tarball SHA-256 checked against the published checksums)"
+}

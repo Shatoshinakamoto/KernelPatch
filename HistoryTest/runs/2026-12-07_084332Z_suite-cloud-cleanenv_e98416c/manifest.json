@@ -1,0 +1,26 @@
+{
+  "area": "suite-cloud-cleanenv",
+  "commit": "e98416c",
+  "date": "2026-12-07T08:43:32+00:00",
+  "exit_code": 0,
+  "files": {
+    "RUN.md": "85150f0f4a37f614f72b5fdd58411d3bfe9df3835f06178add76938f400bd0ad",
+    "command.txt": "0771ca035da6519e4704ed81c9149d3ee75789de0a97e2dd77b3b888318e6372",
+    "environment.md": "ebb53304c5fa5a64fd090e6efb2c0eca7f2f880e2c5934781cc211d2de90dace",
+    "logs/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/stdout.log": "12f6beed85ad10771e8f20f5acb6ace4d218dbfbfd2f67cc8b38744fc3d349d2",
+    "results/tap-summary.txt": "8b31dfe7fb448a81f3b8ddcf797ee8993d496f8e665323364d6943c926ea6fc1"
+  },
+  "kind": "run",
+  "previous_manifest_sha256": "e61163a722fcdb253166cfb97a7fe435976681ca5c649d74942502f4464f6628",
+  "previous_run": "2026-12-07_084130Z_suite-cloud_e98416c",
+  "run_id": "2026-12-07_084332Z_suite-cloud-cleanenv_e98416c",
+  "schema": 1,
+  "tap": {
+    "not_ok": 0,
+    "ok": 56,
+    "skipped": 1
+  },
+  "verdict": "pass",
+  "where": "Claude cloud container, Ubuntu 24.04, as root, env -i"
+}
