@@ -1,0 +1,21 @@
+
+=== lint
+check-lsm-hooks: 35 hooks, each registered once
+add-on maturity: 165 checks, 0 failed
+ok 22 matrix rows checked
+ok security and maintenance process documents are complete
+check-config-docs: ok
+check-command-docs: ok (26 subcommands, 26 scripts, 66 command pages)
+history_test verify: 53 runs, 0 problems
+--- lint: pass (79 shell scripts)
+
+secure_sudo build gate record
+date=2026-12-07T09:14:58Z
+version=0.12.0
+source_tree_sha256=d07155e85e6723710ad5e302e3ff9964d8d24b85de38967488f35d831250cd99
+host=ubuntu 24.04 x86_64
+cc=gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+make=GNU Make 4.3
+shellcheck=0.9.0
+stage_lint=pass (79 shell scripts)
+overall=pass

@@ -1,0 +1,26 @@
+{
+  "area": "static-yaml-ansible",
+  "commit": "e98416c",
+  "date": "2026-12-07T08:43:46+00:00",
+  "exit_code": 1,
+  "files": {
+    "RUN.md": "7ab8eeb5db1f5734e105cd6786f9176b35bbaa0a21333d749cbb2e5844569cf0",
+    "command.txt": "b467ba0bc328678c3cdb784e06d2b7678dcd3e17bfbabc676f6c354c66b628ce",
+    "environment.md": "ebb53304c5fa5a64fd090e6efb2c0eca7f2f880e2c5934781cc211d2de90dace",
+    "logs/stderr.log": "47bbf389f4091e82871f2b4ebf6972a39ac67fbf8a11a9381be535da331a692e",
+    "logs/stdout.log": "b376327856216fe09e38c623014306bdb48bfc5c4900ed7265606df475a1aeb1",
+    "results/tap-summary.txt": "96cc3a050e02e755cd620ff3027f0f8eb292acc182d8010485f541af4b60428e"
+  },
+  "kind": "run",
+  "previous_manifest_sha256": "b08b1bb262e7ad74d28ae5d40e70868d2501c09aed086df96b287e0a93477c8d",
+  "previous_run": "2026-12-07_084332Z_suite-cloud-cleanenv_e98416c",
+  "run_id": "2026-12-07_084346Z_static-yaml-ansible_e98416c",
+  "schema": 1,
+  "tap": {
+    "not_ok": 0,
+    "ok": 0,
+    "skipped": 0
+  },
+  "verdict": "fail",
+  "where": "Claude cloud container, Ubuntu 24.04"
+}

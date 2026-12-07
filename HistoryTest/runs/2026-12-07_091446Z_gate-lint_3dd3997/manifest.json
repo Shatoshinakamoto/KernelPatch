@@ -1,0 +1,26 @@
+{
+  "area": "gate-lint",
+  "commit": "3dd3997",
+  "date": "2026-12-07T09:14:46+00:00",
+  "exit_code": 0,
+  "files": {
+    "RUN.md": "9498a91327da75753eadca4a06dd0074acfea39e8b29490424586de28ab821e4",
+    "command.txt": "8bae36f97556cac83e607dc325c3641dd3b8de9d9873ddd6f6e7a5b650c963a4",
+    "environment.md": "ebb53304c5fa5a64fd090e6efb2c0eca7f2f880e2c5934781cc211d2de90dace",
+    "logs/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/stdout.log": "0e0528f0c7877bec4bb4ebaa23ecb8b2713acde510b2d3296af3428bd8d9d4e3",
+    "results/tap-summary.txt": "6b7b58c9f5c2bd0fe64d7bf1050c23abdd3d9bdefe9188c58cd85f48741a83d5"
+  },
+  "kind": "run",
+  "previous_manifest_sha256": "dd96f146a9a6d108f4a8756d2b1b2b0f68ec96d8578bb8edc98d5eb0c78d1be6",
+  "previous_run": "2026-12-07_085835Z_gate-cloud_85915ef",
+  "run_id": "2026-12-07_091446Z_gate-lint_3dd3997",
+  "schema": 1,
+  "tap": {
+    "not_ok": 0,
+    "ok": 1,
+    "skipped": 0
+  },
+  "verdict": "pass",
+  "where": "Claude cloud container, Ubuntu 24.04, env -i"
+}

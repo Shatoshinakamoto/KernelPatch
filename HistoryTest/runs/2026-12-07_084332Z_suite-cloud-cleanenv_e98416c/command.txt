@@ -1,0 +1,1 @@
+env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/root LANG=C.UTF-8 bash tests/run-all.sh test-helpers

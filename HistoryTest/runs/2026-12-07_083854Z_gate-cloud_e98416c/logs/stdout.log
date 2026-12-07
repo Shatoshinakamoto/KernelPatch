@@ -1,0 +1,94 @@
+
+=== lint
+
+In install/ubuntu-modprobe.sh line 240:
+	make -C /lib/modules/$(uname -r)/build M="$TMPMOD" modules 2>/dev/null || true
+                             ^---------^ SC2046 (warning): Quote this to prevent word splitting.
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2046 -- Quote this to prevent word splitt...
+check-lsm-hooks: 35 hooks, each registered once
+add-on maturity: 165 checks, 0 failed
+ok 22 matrix rows checked
+ok security and maintenance process documents are complete
+check-config-docs: ok
+check-command-docs: ok (26 subcommands, 26 scripts, 66 command pages)
+not ok - 2026-11-27_091559Z_modprobe_a5f2f77: RUN.md changed after the run was sealed
+not ok - 2026-11-27_091559Z_modprobe_a5f2f77: command.txt changed after the run was sealed
+not ok - 2026-11-27_091559Z_modprobe_a5f2f77: environment.md changed after the run was sealed
+not ok - 2026-11-27_091559Z_modprobe_a5f2f77: logs/stderr.log changed after the run was sealed
+not ok - 2026-11-27_091559Z_modprobe_a5f2f77: results/tap-summary.txt changed after the run was sealed
+not ok - 2026-11-27_091614Z_modprobe_a5f2f77: manifest chain broken (previous run '2026-11-27_091559Z_modprobe_a5f2f77')
+not ok - 2026-11-27_091614Z_modprobe_a5f2f77: RUN.md changed after the run was sealed
+not ok - 2026-11-27_091614Z_modprobe_a5f2f77: command.txt changed after the run was sealed
+not ok - 2026-11-27_091614Z_modprobe_a5f2f77: environment.md changed after the run was sealed
+not ok - 2026-11-27_091614Z_modprobe_a5f2f77: logs/stderr.log changed after the run was sealed
+not ok - 2026-11-27_091614Z_modprobe_a5f2f77: results/tap-summary.txt changed after the run was sealed
+not ok - 2026-11-27_091828Z_modprobe_a5f2f77: manifest chain broken (previous run '2026-11-27_091614Z_modprobe_a5f2f77')
+not ok - 2026-11-27_091828Z_modprobe_a5f2f77: RUN.md changed after the run was sealed
+not ok - 2026-11-27_091828Z_modprobe_a5f2f77: command.txt changed after the run was sealed
+not ok - 2026-11-27_091828Z_modprobe_a5f2f77: environment.md changed after the run was sealed
+not ok - 2026-11-27_091828Z_modprobe_a5f2f77: logs/stderr.log changed after the run was sealed
+not ok - 2026-11-27_091828Z_modprobe_a5f2f77: results/tap-summary.txt changed after the run was sealed
+not ok - 2026-11-27_092117Z_modprobe_a5f2f77: manifest chain broken (previous run '2026-11-27_091828Z_modprobe_a5f2f77')
+not ok - 2026-11-27_092117Z_modprobe_a5f2f77: RUN.md changed after the run was sealed
+not ok - 2026-11-27_092117Z_modprobe_a5f2f77: command.txt changed after the run was sealed
+not ok - 2026-11-27_092117Z_modprobe_a5f2f77: environment.md changed after the run was sealed
+not ok - 2026-11-27_092237Z_modprobe_a5f2f77: manifest chain broken (previous run '2026-11-27_092117Z_modprobe_a5f2f77')
+not ok - 2026-11-27_092237Z_modprobe_a5f2f77: RUN.md changed after the run was sealed
+not ok - 2026-11-27_092237Z_modprobe_a5f2f77: command.txt changed after the run was sealed
+not ok - 2026-11-27_092237Z_modprobe_a5f2f77: environment.md changed after the run was sealed
+history_test verify: 46 runs, 25 problems
+history_test verify: 46 runs, 25 problems
+--- lint: FAIL (2 problems)
+
+=== userspace
+built userspace/cli
+built userspace/daemon
+built userspace/pam
+built userspace/otp
+built userspace/pheonixbox
+built userspace/attest
+--- userspace: pass (6 components, -Werror)
+
+=== addons
+built temporary/biosguard
+built temporary/bootguard
+built temporary/driverguard
+built temporary/failure
+built temporary/locus
+built temporary/procguard
+built temporary/tamperwatch
+--- addons: pass (7 components, -Werror)
+
+=== lsm-headers
+lsm-headers: not compiled, older than 6.11 (unsupported): 6.8.0
+--- lsm-headers: skip (no supported kernel headers installed; unsupported, not compiled: 6.8.0)
+
+=== tests
+ok 36 - recorded container scan FAILS the release gate
+not ok 52 - quar: without zip falls back to tar.gz (got '127', want '0')
+not ok 54 - quar: tar fallback removed the original
+not ok 10 - no SPDX line: install/ubuntu-modprobe.sh tests/install/gen-gpg.sh tests/install/repro-all.sh tests/install/repro-fail7-16.sh tests/install/repro-test4.sh tests/install/ts16.sh
+# FAILED: userspace/test-helpers.sh (exit 1, 2 failing)
+# FAILED: userspace/test-licenses.sh (exit 1, 1 failing)
+--- tests: FAIL (3 failing)
+
+=== package
+--- package: pass (reproducible, sha256 5e8c8be17d0f98d4)
+
+secure_sudo build gate record
+date=2026-12-07T08:41:22Z
+version=0.12.0
+source_tree_sha256=3e3bb6151f00f62a8e5648c9039dccb48cec38a3f476516ba7be65faab7afb82
+host=ubuntu 24.04 x86_64
+cc=gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+make=GNU Make 4.3
+shellcheck=0.9.0
+stage_lint=FAIL (2 problems)
+stage_userspace=pass (6 components, -Werror)
+stage_addons=pass (7 components, -Werror)
+stage_lsm-headers=skip (no supported kernel headers installed; unsupported, not compiled: 6.8.0)
+stage_tests=FAIL (3 failing)
+stage_package=pass (reproducible, sha256 5e8c8be17d0f98d4)
+overall=FAIL

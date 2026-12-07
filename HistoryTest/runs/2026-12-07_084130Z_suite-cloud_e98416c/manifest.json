@@ -1,0 +1,26 @@
+{
+  "area": "suite-cloud",
+  "commit": "e98416c",
+  "date": "2026-12-07T08:41:30+00:00",
+  "exit_code": 1,
+  "files": {
+    "RUN.md": "85bd47dd21aedf1ce89dbbdfd5001a57b5ee100c581e1f277e555410e641e4e6",
+    "command.txt": "ac09d33f700dfe1b6cb095993ebe601083d90b9537973caacbed57e80b6c263d",
+    "environment.md": "ebb53304c5fa5a64fd090e6efb2c0eca7f2f880e2c5934781cc211d2de90dace",
+    "logs/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/stdout.log": "f0ed872b5c8dc05b74c2494c11a7a0676db867911164dcf11f48568d9cfc8ec2",
+    "results/tap-summary.txt": "5019bce3596914db5f92ee624aa72d635f59afcbb00e8ba4a2d63288bf3eeb26"
+  },
+  "kind": "run",
+  "previous_manifest_sha256": "8896b192bd6219d7e15b71d8bd8a88eb4039d50c4e5f1ebe9a5df4d2cba46e07",
+  "previous_run": "2026-12-07_083854Z_gate-cloud_e98416c",
+  "run_id": "2026-12-07_084130Z_suite-cloud_e98416c",
+  "schema": 1,
+  "tap": {
+    "not_ok": 3,
+    "ok": 1369,
+    "skipped": 8
+  },
+  "verdict": "fail",
+  "where": "Claude cloud container, Ubuntu 24.04, 4 vCPU, no KVM, as root"
+}
