@@ -91,6 +91,7 @@ stay on that machine, `RUN.md` says where they are kept.
 <!-- history-test:index:begin -->
 | Run | Date (UTC) | Area | Commit | Verdict | Where | ok / not ok / skipped |
 |---|---|---|---|---|---|---|
+| [`2026-12-07_085835Z_gate-cloud_85915ef`](runs/2026-12-07_085835Z_gate-cloud_85915ef/RUN.md) | 2026-12-07T08:58:35+00:00 | gate-cloud | `85915ef` | **pass** | Claude cloud container, Ubuntu 24.04, 4 vCPU, no KVM, as root, env -i | 1 / 0 / 0 |
 | [`2026-11-27_092237Z_modprobe_a5f2f77`](runs/2026-11-27_092237Z_modprobe_a5f2f77/RUN.md) | 2026-11-27T00:00:00 | modprobe | `a5f2f77` | **pass** | owner PC (Docker container, root) | 24 / 0 / 0 |
 | [`2026-11-27_092117Z_modprobe_a5f2f77`](runs/2026-11-27_092117Z_modprobe_a5f2f77/RUN.md) | 2026-11-27T00:00:00 | modprobe | `a5f2f77` | **pass** | owner PC (Docker container, root) | 0 / 0 / 0 |
 | [`2026-11-27_091828Z_modprobe_a5f2f77`](runs/2026-11-27_091828Z_modprobe_a5f2f77/RUN.md) | 2026-11-27T09:18:28+00:00 | modprobe | `a5f2f77` | **fail** | owner PC (Docker container, root) | 0 / 0 / 0 |
